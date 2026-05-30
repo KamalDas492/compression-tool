@@ -12,14 +12,7 @@ public class Main {
 //        Path compressedFilesPath = Paths.get("src/resources/compressed");
 //        Path decompressedFilesPath = Paths.get("src/resources/decompressed");
 //
-//        try(Stream<Path> paths = Files.walk(actualFilesPath)) {
-//            paths.filter(Files::isRegularFile)
-//                    .forEach(filePath -> {
-//                        compressFile(filePath, compressedFilesPath.toAbsolutePath().toString());
-//                    });
-//        } catch (IOException e) {
-//            System.err.println("Could not find or read the folder. Error: " + e.getMessage());
-//        }
+
         if (args.length < 3) {
             System.err.println("Usage: java Main <mode: compress|decompress> <source-path> <target-path>");
             System.exit(1);

@@ -22,9 +22,7 @@ public class HuffmanTree {
         }
     }
 
-    public String[] getPrefixCodes() {
-        return prefixCodes;
+    public String getBitCode(int unsignedByte) {
+        return prefixCodes[unsignedByte];
     }
-
-
 }
