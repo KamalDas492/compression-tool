@@ -9,6 +9,7 @@ public class CompressionPipeline {
     public static void runBatch(Path sourcePath, Path targetPath) {
         if(!Files.exists(sourcePath) || !Files.isDirectory(sourcePath)) {
             System.err.println("Source Path is not a valid directory");
+            return;
         }
         try(Stream<Path> paths = Files.walk(sourcePath)) {
             paths.filter(Files::isRegularFile)

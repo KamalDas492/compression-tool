@@ -15,11 +15,14 @@ public class BitWriter implements AutoCloseable{
 
     public void writeHeader(int[] frquencies) throws IOException {
         int uniqueNum = 0;
+        int totalChar = 0;
         for(int freq: frquencies) {
             if(freq > 0) uniqueNum++;
+            totalChar += freq;
         }
 
         out.writeInt(uniqueNum);
+        out.writeInt(totalChar);
         for(int i = 0; i < frquencies.length; i++) {
             if(frquencies[i] > 0) {
                 out.writeByte(i);

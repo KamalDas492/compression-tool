@@ -11,6 +11,10 @@ public class HuffmanTree {
         }
     }
 
+    public HuffmanNode getRoot() {
+        return root;
+    }
+
     private void generatePrefixCodes(HuffmanNode currNode, String currPath) {
         if(currNode instanceof HuffmanLeafNode leafNode) {
             int unsignedByte = leafNode.getUnsignedByte();

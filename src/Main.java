@@ -1,3 +1,4 @@
+import decoder.DecompressionPipeline;
 import encoder.CompressionPipeline;
 
 import java.io.IOException;
@@ -30,7 +31,7 @@ public class Main {
 
             case "decompress":
                 System.out.println("Executing Batch Decompression Job...");
-                // DecompressionPipeline.runBatch(sourcePath, targetPath);
+                DecompressionPipeline.runBatch(sourcePath, targetPath);
                 break;
 
             default:

@@ -42,17 +42,4 @@ public class Compressor {
         }
 
     }
-
-    private HuffmanTree getHuffmanTree(Path srcFilePath) {
-        try(InputStream inputStream = FileHandler.openInputStream(srcFilePath)) {
-            FrequencyTable frequencyTable = new FrequencyTable();
-            frequencyTable.buildFrequencyTableFromStream(inputStream);
-            int[] frequencies = frequencyTable.getFrequencyTable();
-            HuffmanTreeBuilder huffmanTreeBuilder = new HuffmanTreeBuilder();
-            return huffmanTreeBuilder.buildTree(frequencies);
-        } catch (IOException e) {
-            System.err.println("Error getting Huffman tree from file: "+ srcFilePath.toString() + "\n" +  e.getMessage());
-        }
-        return null;
-    }
 }
